@@ -660,13 +660,14 @@ TagSdk.exportLogs(object : TagCallback<TagLogArchive> {
 | `checksumError` | 设备返回的数据校验失败 | `responseMismatch` | 设备响应与当前操作不匹配 |
 | `unknownResponse` | 收到无法识别的设备响应 | `deviceRejected` | 设备拒绝当前操作 |
 | `keyMissing` | 未能从设备取得 Device Key | `bindingUnsupported` | 当前设备不支持绑定 |
+| `alreadyBound` | 当前账号已绑定该设备 |  |  |
 | `customerManagedOperation` | 当前接口应由自有用户体系处理 | `customerBindingHandlerMissing` | 未配置自有用户体系绑定处理器 |
 | `customerBindingRejected` | 自有用户体系拒绝绑定 | `customerBindingTimeout` | 等待自有用户体系处理绑定超时 |
 | `openApiCredentialMissing` | 开放 API 凭证未配置或无效 | `openApiDeviceKeyUnsupported` | 当前 Device Key 暂不支持开放 API |
 | `networkError` | 网络请求失败 | `authenticationFailed` | 登录状态失效或鉴权失败 |
 | `serverError` | 服务端拒绝或返回异常数据 | `logExportFailed` | 日志导出失败 |
 
-官方用户体系重复绑定当前账号已经拥有的设备时，SDK 会核对设备列表；列表中存在相同 `primaryDeviceKey` 即按绑定成功返回，不产生“已绑定”错误。其他服务端拒绝统一返回 `serverError`，具体提示使用 `message`，`serverCode` 仅用于问题排查。
+官方用户体系重复绑定当前账号已经拥有的设备时，SDK 会核对设备列表；列表中存在相同 `primaryDeviceKey` 时直接断开设备并返回 `alreadyBound`，不再向设备发送绑定结果指令。其他服务端拒绝统一返回 `serverError`，具体提示使用 `message`，`serverCode` 仅用于问题排查。
 
 自有用户体系应在 `CustomerBindingHandler` 中自行判断重复绑定；同一用户与同一 Device Key 已存在绑定关系时，建议直接返回 `approved()`。
 
@@ -677,6 +678,7 @@ private fun handleSdkError(error: TagError) {
     when (error.code) {
         TagErrorCode.PERMISSION_DENIED -> requestBluetoothPermissions()
         TagErrorCode.BLUETOOTH_UNAVAILABLE -> showEnableBluetoothGuide()
+        TagErrorCode.ALREADY_BOUND -> showAlreadyBound()
         TagErrorCode.AUTHENTICATION_FAILED -> openLoginPage()
         else -> showError(error.code, error.message)
     }

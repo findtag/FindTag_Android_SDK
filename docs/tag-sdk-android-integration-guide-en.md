@@ -660,13 +660,14 @@ Public error codes:
 | `checksumError` | Device response checksum validation failed | `responseMismatch` | The device response does not match the current operation |
 | `unknownResponse` | An unrecognized device response was received | `deviceRejected` | The device rejected the current operation |
 | `keyMissing` | A Device Key could not be obtained from the device | `bindingUnsupported` | The current device does not support binding |
+| `alreadyBound` | The device is already bound to the current account |  |  |
 | `customerManagedOperation` | This operation must be handled by the customer-managed user system | `customerBindingHandlerMissing` | The customer binding handler is not configured |
 | `customerBindingRejected` | The customer-managed user system rejected the binding | `customerBindingTimeout` | Timed out while waiting for the customer-managed binding result |
 | `openApiCredentialMissing` | The Open API credentials are missing or invalid | `openApiDeviceKeyUnsupported` | The current Device Key is not supported by the Open API |
 | `networkError` | The network request failed | `authenticationFailed` | The login session expired or authentication failed |
 | `serverError` | The server rejected the request or returned invalid data | `logExportFailed` | Log export failed |
 
-When an official user binds a device that is already owned by the current account, the SDK checks the device list. If an item with the same `primaryDeviceKey` exists, the SDK reports binding success instead of an "already bound" error. Other server rejections return `serverError`. Use `message` for the specific description and `serverCode` only for troubleshooting.
+When an official user binds a device that is already owned by the current account, the SDK checks the device list. If an item with the same `primaryDeviceKey` exists, the SDK disconnects and returns `alreadyBound` without sending a binding result command to the device. Other server rejections return `serverError`. Use `message` for the specific description and `serverCode` only for troubleshooting.
 
 In `CUSTOMER_MANAGED` mode, detect repeated binding in `CustomerBindingHandler`. If the same user-device relationship already exists, return `approved()` directly.
 
@@ -677,6 +678,7 @@ private fun handleSdkError(error: TagError) {
     when (error.code) {
         TagErrorCode.PERMISSION_DENIED -> requestBluetoothPermissions()
         TagErrorCode.BLUETOOTH_UNAVAILABLE -> showEnableBluetoothGuide()
+        TagErrorCode.ALREADY_BOUND -> showAlreadyBound()
         TagErrorCode.AUTHENTICATION_FAILED -> openLoginPage()
         else -> showError(error.code, error.message)
     }

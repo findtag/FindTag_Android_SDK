@@ -16,6 +16,7 @@ import com.mytag.sdk.TagBluetoothState
 import com.mytag.sdk.TagCallback
 import com.mytag.sdk.TagDevice
 import com.mytag.sdk.TagError
+import com.mytag.sdk.TagErrorCode
 import com.mytag.sdk.TagScanFinishReason
 import com.mytag.sdk.TagScanListener
 import com.mytag.sdk.TagScanOptions
@@ -129,7 +130,11 @@ class SearchDeviceActivity : DemoActivity() {
 
             override fun onFailure(error: TagError) {
                 setOperationRunning(false)
-                binding.statusText.text = renderError(error)
+                binding.statusText.text = if (error.code == TagErrorCode.ALREADY_BOUND) {
+                    "Device is already bound"
+                } else {
+                    renderError(error)
+                }
             }
         })
     }

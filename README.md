@@ -8,6 +8,10 @@ Supports both the FindTag user system and customer-managed user systems.
 
 This repository provides the FindTag Android SDK, a demo application, and integration guides in Chinese and English.
 
+## System Architecture
+
+![FindTag System Architecture](docs/findtag-sdk-system-architecture.svg)
+
 ## SDK Version
 
 - Current version: `V1_0828`
