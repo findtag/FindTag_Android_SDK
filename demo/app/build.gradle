@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.mytag.demo'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.mytag.demo'
+        minSdk 29
+        targetSdk 36
+        versionCode 1
+        versionName rootProject.ext.tagSdkVersion
+    }
+
+    flavorDimensions 'brand'
+    productFlavors {
+        findtag {
+            dimension 'brand'
+            resValue 'string', 'app_name', 'Tag FindTag Demo'
+            buildConfigField 'String', 'CHANNEL_WIRE_VALUE', '"findtag"'
+            buildConfigField 'String', 'CHANNEL_DISPLAY_NAME', '"FindTag"'
+            buildConfigField 'String', 'ADVERTISEMENT_MARKER', '"CD FC"'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    implementation files(rootProject.file('../libs/sdk-findtag-release_V1_0828.aar'))
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.0'
+    implementation 'androidx.core:core-ktx:1.13.0'
+    implementation 'androidx.collection:collection:1.1.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.2'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+}
