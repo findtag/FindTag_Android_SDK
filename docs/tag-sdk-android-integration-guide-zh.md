@@ -26,14 +26,14 @@ SDK 支持两种业务接入模式：
 ```text
 app/
 └─ libs/
-   └─ sdk-findtag-release_V1_0828.aar
+   └─ sdk-findtag-release_V1_0930.aar
 ```
 
 在 App 模块 `build.gradle` 中添加：
 
 ```groovy
 dependencies {
-    implementation files('libs/sdk-findtag-release_V1_0828.aar')
+    implementation files('libs/sdk-findtag-release_V1_0930.aar')
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.0'
 }
 ```
@@ -659,7 +659,7 @@ TagSdk.exportLogs(object : TagCallback<TagLogArchive> {
 | `frameFormatError` | 设备返回的数据格式错误 | `payloadTooLarge` | 设备返回的数据长度超出限制 |
 | `checksumError` | 设备返回的数据校验失败 | `responseMismatch` | 设备响应与当前操作不匹配 |
 | `unknownResponse` | 收到无法识别的设备响应 | `deviceRejected` | 设备拒绝当前操作 |
-| `keyMissing` | 未能从设备取得 Device Key | `bindingUnsupported` | 当前设备不支持绑定 |
+| `keyMissing` | 未能从设备取得 Device Key | `bindingUnsupported` | 保留错误码；V1 设备现已支持绑定 |
 | `alreadyBound` | 当前账号已绑定该设备 |  |  |
 | `customerManagedOperation` | 当前接口应由自有用户体系处理 | `customerBindingHandlerMissing` | 未配置自有用户体系绑定处理器 |
 | `customerBindingRejected` | 自有用户体系拒绝绑定 | `customerBindingTimeout` | 等待自有用户体系处理绑定超时 |
@@ -688,6 +688,10 @@ private fun handleSdkError(error: TagError) {
 业务判断使用 `error.code`。
 
 ## 9. SDK修订记录
+
+**V1_0930** (2026.09.30)
+
+- 新增 V1 设备绑定支持
 
 **V1_0828** (2026.08.28)
 

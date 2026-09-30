@@ -5,5 +5,5 @@ plugins {
 }
 
 ext {
-    tagSdkVersion = 'V1_0828'
+    tagSdkVersion = 'V1_0930'
 }

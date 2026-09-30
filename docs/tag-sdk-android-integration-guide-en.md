@@ -26,14 +26,14 @@ Place the FindTag AAR in the App module's `libs/` directory:
 ```text
 app/
 └─ libs/
-   └─ sdk-findtag-release_V1_0828.aar
+   └─ sdk-findtag-release_V1_0930.aar
 ```
 
 Add the following dependencies to the App module's `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation files('libs/sdk-findtag-release_V1_0828.aar')
+    implementation files('libs/sdk-findtag-release_V1_0930.aar')
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.0'
 }
 ```
@@ -659,7 +659,7 @@ Public error codes:
 | `frameFormatError` | The device returned malformed data | `payloadTooLarge` | The device response payload exceeded the limit |
 | `checksumError` | Device response checksum validation failed | `responseMismatch` | The device response does not match the current operation |
 | `unknownResponse` | An unrecognized device response was received | `deviceRejected` | The device rejected the current operation |
-| `keyMissing` | A Device Key could not be obtained from the device | `bindingUnsupported` | The current device does not support binding |
+| `keyMissing` | A Device Key could not be obtained from the device | `bindingUnsupported` | Reserved error code; V1 devices are now supported |
 | `alreadyBound` | The device is already bound to the current account |  |  |
 | `customerManagedOperation` | This operation must be handled by the customer-managed user system | `customerBindingHandlerMissing` | The customer binding handler is not configured |
 | `customerBindingRejected` | The customer-managed user system rejected the binding | `customerBindingTimeout` | Timed out while waiting for the customer-managed binding result |
@@ -688,6 +688,10 @@ private fun handleSdkError(error: TagError) {
 Use `error.code` for business decisions.
 
 ## 9. SDK Revision History
+
+**V1_0930** (2026.09.30)
+
+- Added V1 device binding support
 
 **V1_0828** (2026.08.28)
 

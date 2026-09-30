@@ -14,8 +14,8 @@ This repository provides the FindTag Android SDK, a demo application, and integr
 
 ## SDK Version
 
-- Current version: `V1_0828`
-- SDK file: [sdk-findtag-release_V1_0828.aar](libs/sdk-findtag-release_V1_0828.aar)
+- Current version: `V1_0930`
+- SDK file: [sdk-findtag-release_V1_0930.aar](libs/sdk-findtag-release_V1_0930.aar)
 
 ## Integration Guides
 

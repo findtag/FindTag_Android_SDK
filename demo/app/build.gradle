@@ -42,7 +42,7 @@ android {
 }
 
 dependencies {
-    implementation files(rootProject.file('../libs/sdk-findtag-release_V1_0828.aar'))
+    implementation files(rootProject.file('../libs/sdk-findtag-release_V1_0930.aar'))
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.0'
     implementation 'androidx.core:core-ktx:1.13.0'
     implementation 'androidx.collection:collection:1.1.0'
